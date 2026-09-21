@@ -79,7 +79,7 @@ jobs:
               git diff --find-renames --submodule=diff origin/main..${{ github.sha }} > ${{ runner.temp }}/changes.diff
             fi
             echo reviewdog_diff_file=${{ runner.temp }}/changes.diff >> $GITHUB_OUTPUT
-            echo reviewdog_reporter=github-check >> $GITHUB_OUTPUT
+            echo reviewdog_reporter=github-annotations >> $GITHUB_OUTPUT
           elif [ "${{ github.event_name }}" = "pull_request" ] ; then
             echo "Running reviewdog in pull request mode"
             echo reviewdog_diff_file= >> $GITHUB_OUTPUT
@@ -90,9 +90,9 @@ jobs:
           fi
         shell: bash
 
-      - uses: reviewdog/action-setup@v1
+      - uses: reviewdog/action-setup@d8a7baabd7f3e8544ee4dbde3ee41d0011c3a93f
         with:
-          reviewdog_version: v0.20.3 # Optional. [latest,nightly,v.X.Y.Z]
+          reviewdog_version: v0.21.2 # Optional. [latest,nightly,v.X.Y.Z]
 
       - name: Run reviewdog
         env:
